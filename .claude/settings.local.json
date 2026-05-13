@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(ls -la /Users/xushengkai/NYU/S26/Thesis/test_code/ 2>&1)",
+      "Read(//Users/xushengkai/NYU/S26/Thesis/test_code/**)"
+    ]
+  }
+}

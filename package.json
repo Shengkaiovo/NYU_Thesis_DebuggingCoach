@@ -1,0 +1,121 @@
+{
+  "name": "ai-debugging-coach",
+  "displayName": "AI Debugging Coach",
+  "description": "A learning-oriented debugging coach for novice programmers inside VS Code.",
+  "version": "0.0.1",
+  "publisher": "thesis-prototype",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:aiDebuggingCoach.coachView",
+    "onCommand:aiDebuggingCoach.openCoach",
+    "onCommand:aiDebuggingCoach.simulateRuntimeError",
+    "onCommand:aiDebuggingCoach.runActivePythonFile",
+    "onCommand:aiDebuggingCoach.clearConversation",
+    "onCommand:aiDebuggingCoach.setOpenAIKey",
+    "onCommand:aiDebuggingCoach.switchModel"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.3"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiDebuggingCoach.openCoach",
+        "title": "AI Debugging Coach: Open Coach"
+      },
+      {
+        "command": "aiDebuggingCoach.simulateRuntimeError",
+        "title": "AI Debugging Coach: Simulate Runtime Error"
+      },
+      {
+        "command": "aiDebuggingCoach.runActivePythonFile",
+        "title": "AI Debugging Coach: Run with AI Debugging Coach"
+      },
+      {
+        "command": "aiDebuggingCoach.clearConversation",
+        "title": "AI Debugging Coach: Clear Conversation"
+      },
+      {
+        "command": "aiDebuggingCoach.setOpenAIKey",
+        "title": "AI Debugging Coach: Set OpenAI API Key"
+      },
+      {
+        "command": "aiDebuggingCoach.switchModel",
+        "title": "AI Debugging Coach: Switch Model"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "aiDebuggingCoach.runActivePythonFile",
+          "when": "resourceLangId == python",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "aiDebuggingCoach.runActivePythonFile",
+          "when": "resourceExtname == .py",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Debugging Coach",
+      "properties": {
+        "aiDebuggingCoach.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "OpenAI API key for the prototype. Prefer the `OPENAI_API_KEY` environment variable when possible; storing keys in settings is only recommended for local demos.",
+          "scope": "machine"
+        },
+        "aiDebuggingCoach.model": {
+          "type": "string",
+          "default": "gpt-4.1-nano",
+          "enum": [
+            "gpt-4.1-nano",
+            "gpt-4.1-mini"
+          ],
+          "description": "OpenAI model used for coaching responses."
+        },
+        "aiDebuggingCoach.pythonCommand": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python command used by 'Run with AI Debugging Coach'. Use python3 on macOS if python is not available."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiDebuggingCoach",
+          "title": "AI Debugging Coach",
+          "icon": "media/coach.svg"
+        }
+      ]
+    },
+    "views": {
+      "aiDebuggingCoach": [
+        {
+          "type": "webview",
+          "id": "aiDebuggingCoach.coachView",
+          "name": "AI Debugging Coach"
+        }
+      ]
+    }
+  }
+}
